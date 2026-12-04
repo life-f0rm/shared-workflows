@@ -54,8 +54,8 @@ repositories.
 
 - `image-scan.yml`: scans the published `ghcr.io/<owner>/<image>:stable`
   (input `tag`) of every image under `images/<name>/` with trivy, with no
-  build: a fixable finding is fixed by a version bump in a pull request. The
-  trivy DB is cached for a day; a private repository may pull it from
+  build: a fixable finding is fixed by a version bump in a pull request.
+  Every scan downloads the trivy DB; a private repository may pull it from
   `TRIVY_DB_REPOSITORY`. One open issue tracks the result: a failed scan
   opens it or comments the failed images on it, a clean one closes it. The
   caller grants `packages: read`, `issues: write` and `actions: read`.
@@ -77,8 +77,8 @@ repositories.
   by default) scans the lockfiles for fixable HIGH and CRITICAL
   vulnerabilities in a job with the trivy image as its container. It
   downloads the DB from Trivy's default source, or for a private repository
-  from the registry in the repository variable `TRIVY_DB_REPOSITORY`, and
-  caches it for a day. A private repository runs these jobs on `JOBS_RUNNER`,
+  from the registry in the repository variable `TRIVY_DB_REPOSITORY`, on
+  every run. A private repository runs these jobs on `JOBS_RUNNER`,
   a runner that starts each step as its own container
   without Docker (ARC's Kubernetes container mode), or on `PRIVATE_RUNNER`
   where that is unset; public ones on GitHub-hosted runners. `make-targets`
