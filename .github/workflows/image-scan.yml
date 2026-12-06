@@ -56,13 +56,6 @@ jobs:
       run:
         shell: sh
     steps:
-      - id: day
-        run: echo "day=$(date -u +%F)" >> "${GITHUB_OUTPUT}"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/trivy
-          key: trivy-image-db-${{ steps.day.outputs.day }}
-          restore-keys: trivy-image-db-
       - name: trivy
         env:
           REF: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}:${{ inputs.tag }}
