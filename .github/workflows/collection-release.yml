@@ -28,7 +28,9 @@ jobs:
   release-please:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     timeout-minutes: 10
-    runs-on: ${{ (github.event.repository.private || github.event_name == 'schedule') && vars.PRIVATE_RUNNER || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event.repository.private || github.event_name == 'schedule') && (vars.JOBS_RUNNER || vars.PRIVATE_RUNNER) || 'ubuntu-latest' }}
+    container:
+      image: ghcr.io/sessrumnir/python-uv:3.14.11@sha256:0f1189e1cc4c48ae14a106366d2a8fec9d2ea8152a246b7dea914c2a5ffe6b0e
     outputs:
       created: ${{ steps.release.outputs.release_created }}
       tag: ${{ steps.release.outputs.tag_name }}
