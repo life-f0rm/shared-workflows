@@ -251,6 +251,11 @@ updates both together:
   version: ade613b433b4511d918141ad926b88b5c623a207 # 5.4.2
 ```
 
+The collection preset also updates a Vagrant box in
+`extensions/molecule/*/molecule.yml`, where `box_version` follows `box`. It
+reads the versions from the Vagrant catalogue, takes only those with a
+libvirt box, and reads the release date from the version.
+
 `make lint` validates both with `renovate-config-validator --strict
 --no-global`, as repository config, so a broken preset fails here before a
 release instead of stopping Renovate in every repository.
