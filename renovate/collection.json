@@ -31,6 +31,11 @@
   ],
   "packageRules": [
     {
+      "description": "Vagrant boxes: CI never boots them, so a person merges after a Vagrant run",
+      "matchDatasources": ["custom.vagrant"],
+      "automerge": false
+    },
+    {
       "description": "Own collections and images start every Molecule scenario: they open at night, and only while the repository has fewer than three open Renovate pull requests, as each merge tests the others again",
       "matchPackageNames": ["sessrumnir/ansible-*", "ghcr.io/sessrumnir/**"],
       "schedule": ["before 6am"],

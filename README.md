@@ -254,7 +254,9 @@ updates both together:
 The collection preset also updates a Vagrant box in
 `extensions/molecule/*/molecule.yml`, where `box_version` follows `box`. It
 reads the versions from the Vagrant catalogue, takes only those with a
-libvirt box, and reads the release date from the version.
+libvirt box, and reads the release date from the version. CI never boots the
+box, so such an update does not merge by itself: a person merges it after a
+Vagrant run.
 
 `make lint` validates both with `renovate-config-validator --strict
 --no-global`, as repository config, so a broken preset fails here before a
